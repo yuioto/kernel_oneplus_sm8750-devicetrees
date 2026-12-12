@@ -41,7 +41,7 @@
 			#interrupt-cells = <2>;
 		};
 
-		led-controller {
+		pmxr2230_led_controller: led-controller {
 			compatible = "qcom,pm8350c-pwm";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -68,6 +68,15 @@
 			};
 		};
 
+		pmxr2230_pwm_2: pwms@eb00 {
+			compatible = "qcom,pwm-lpg";
+			reg = <0xeb00>;
+			reg-names = "lpg-base";
+			#pwm-cells = <2>;
+			qcom,num-lpg-channels = <1>;
+			status = "disabled";
+		};
+
 		pmxr2230_flash: qcom,flash_led@ee00 {
 			compatible = "qcom,qti-pm8350c-flash-led";
 			reg = <0xee00>;
@@ -87,7 +96,7 @@
 				qcom,default-led-trigger = "flash0_trigger";
 				qcom,id = <0>;
 				qcom,duration-ms = <1280>;
-				qcom,ires-ua = <12500>;
+				qcom,ires-ua = <5000>;
 			};
 
 			pmxr2230_flash1: qcom,flash_1 {
@@ -97,7 +106,7 @@
 				qcom,default-led-trigger = "flash1_trigger";
 				qcom,id = <1>;
 				qcom,duration-ms = <1280>;
-				qcom,ires-ua = <12500>;
+				qcom,ires-ua = <5000>;
 			};
 
 			pmxr2230_flash2: qcom,flash_2 {
@@ -126,7 +135,7 @@
 				qcom,max-current-ma = <500>;
 				qcom,default-led-trigger = "torch0_trigger";
 				qcom,id = <0>;
-				qcom,ires-ua = <12500>;
+				qcom,ires-ua = <5000>;
 			};
 
 			pmxr2230_torch1: qcom,torch_1 {
@@ -135,7 +144,7 @@
 				qcom,max-current-ma = <500>;
 				qcom,default-led-trigger = "torch1_trigger";
 				qcom,id = <1>;
-				qcom,ires-ua = <12500>;
+				qcom,ires-ua = <5000>;
 			};
 
 			pmxr2230_torch2: qcom,torch_2 {

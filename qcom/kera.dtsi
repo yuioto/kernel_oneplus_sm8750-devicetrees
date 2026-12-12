@@ -72,20 +72,13 @@
 	};
 
 	chosen: chosen {
-		bootargs = "log_buf_len=512K loglevel=6 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-2 printk.console_no_auto_verbose=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops page_poison=on cgroup.memory=nokmem,nosocket restrict_cma_redirect=false";
+		bootargs = "loop.hw_queue_depth=15 log_buf_len=512K loglevel=6 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 minidump.stack_dump=true no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-2 printk.console_no_auto_verbose=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops page_poison=on cgroup.memory=nokmem,nosocket restrict_cma_redirect=false";
 		stdout-path = "serial0:115200n8";
 	};
 
 	reserved_memory: reserved-memory {};
 
 	ddr-regions { };
-
-	mem-offline {
-		compatible = "qcom,mem-offline";
-		offline-sizes = <0x2 0xc0000000 0x1 0x0>;
-		granule = <512>;
-		qcom,qmp = <&aoss_qmp>;
-	};
 
 	firmware: firmware {
 		qcom_scm: qcom_scm { };
@@ -447,7 +440,7 @@
 
 	ramoops_mem: ramoops-region {
 		alloc-ranges = <0x1 0x00000000 0xfffffffe 0xffffffff>;
-		size = <0x0 0x200000>;
+		size = <0x0 0x240000>;
 		no-map;
 	};
 };
@@ -821,6 +814,7 @@
 			qcom,glink-label = "lpass";
 
 			qcom,adsp_qrtr {
+				qcom,ch-sched-rt;
 				qcom,glink-channels = "IPCRTR";
 				qcom,net-id = <2>;
 				qcom,intents = <0x800  5
@@ -904,6 +898,7 @@
 			qcom,glink-label = "cdsp";
 
 			qcom,cdsp_qrtr {
+				qcom,ch-sched-rt;
 				qcom,glink-channels = "IPCRTR";
 				qcom,intents = <0x800  5
 						0x2000 3
@@ -1651,6 +1646,7 @@
 		compatible = "qcom,ramoops";
 		memory-region = <&ramoops_mem>;
 		pmsg-size = <0x200000>;
+		console-size = <0x40000>;
 		mem-type = <2>;
 	};
 

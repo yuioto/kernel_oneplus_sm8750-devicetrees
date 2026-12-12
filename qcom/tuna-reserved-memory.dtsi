@@ -200,7 +200,8 @@
 
 	adspslpi_mem: adspslpi_region@99e00000 {
 		no-map;
-		reg = <0x0 0x99e00000 0x0 0x3200000>;
+		/* reg = <0x0 0x99e00000 0x0 0x3200000>; */
+		reg = <0x0 0x99e00000 0x0 0x4400000>;
 	};
 
 	wlan_msa_mem: wlan_msa_region@a6400000 {
@@ -216,6 +217,11 @@
 		no-map;
 		reg = <0x0 0xb8000000 0x0 0x1c0000>;
 	};
+
+       gunyah_hyp_mem1: gunyah_hyp_region1@b81c0000 {
+       no-map;
+       reg = <0x0 0xb81c0000 0x0 0x800000>;
+       };
 
 	/* merged tz_reserved, xbl_sc, and qtee regions */
 	tz_merged_mem: tz_merged_region@d8000000 {
