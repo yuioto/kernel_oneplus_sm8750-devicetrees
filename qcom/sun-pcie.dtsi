@@ -253,6 +253,8 @@
 				<0x109C>;	/* PCIE_SMs_CLKREQ_GATE_REQ_STATUS */
 
 		pcie0_rp: pcie0_rp {
+			#address-cells = <3>;
+			#size-cells = <2>;
 			reg = <0 0 0 0 0>;
 		};
 	};
